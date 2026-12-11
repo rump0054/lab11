@@ -6,6 +6,11 @@ import java.util.List;
 
 public interface TicketRepository extends JpaRepository<Ticket, Integer> {
 
-    // TODO create repository methods for database operations
+    List<Ticket> findByIsOpenIsTrueOrderByDateReportedAsc();
 
+    List<Ticket> findByIsOpenIsFalseOrderByDateResolvedDesc();
+
+    long countByIsOpenIsTrue();
+
+    long countByIsOpenIsFalse();
 }

@@ -1,20 +1,39 @@
 package edu.minneapolis.lab_11;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PastOrPresent;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 
-
+@Entity
 public class Ticket {
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
     private boolean isOpen = true;
 
+    @NotNull
+    @NotBlank(message = "Reporter must be entered")
     private String reporter;
 
+    @NotNull
+    @NotBlank(message = "Description must be entered")
     private String description;
 
+    @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @PastOrPresent(message = "Date reported must be now or in the past")
     private LocalDate dateReported = LocalDate.now();
 
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @PastOrPresent(message = "Date resolved must be now or in the past")
     private LocalDate dateResolved;
 
 

@@ -3,10 +3,19 @@
 <h2>Resolved tickets</h2>
 
 <!-- TODO display the total number of resolved tickets -->
+<div>Total number of resolved tickets: {{ticketCount}}</div>
 
 <table>
 <tr><th>ID</th><th>Reporter</th><th>Date Reported</th><th>Description</th><th>Date Resolved</th></tr>
-
+    {{# ticketList}}
+        <tr>
+            <td>{{ id }}</td>
+            <td>Reported by: {{ reporter }}</td>
+            <td>{{ dateReported }}</td>
+            <td>{{ description }}</td>
+            <td>{{ dateResolved }} </td>
+        </tr>
+    {{/ticketList}}
 <!--    TODO display the resolved tickets, one per table row, sorted by date resolved, most recent first  -->
 
 </table>

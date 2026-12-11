@@ -3,7 +3,20 @@
 <h2>Open tickets</h2>
 
 <!-- TODO Display the total number of open tickets -->
+<div>Total number of open tickets: {{ticketCount}}</div>
 
 <!-- TODO display all the open tickets with the oldest first -->
+{{# ticketList}}
+    <div>
+        <strong>ID: {{ id }}</strong>
+        <br>Reported by: {{ reporter }} on {{ dateReported }}
+        <br>Description: {{ description }}
+        <br>
+        <form method="post" action="/resolve/{{ id }}">
+            <button type="submit">Resolve ticket {{ id }}</button>
+        </form>
+    </div>
+{{/ticketList}}
+
 
 {{>footer}}
